@@ -1,0 +1,144 @@
+Ejercicio N — Título del Ejercicio
+Título: Título del Ejercicio
+
+Enunciado:
+markdown# Título del Ejercicio
+
+## Objetivo
+
+Describir qué debe hacer el estudiante.
+
+## Especificaciones
+
+- Especificación 1
+- Especificación 2
+
+## Restricciones
+
+- El programa debe manejar las siguientes excepciones: ...
+- No se puede usar: ...
+
+## Ejemplo de uso
+
+```python
+# Entrada
+...
+# Salida esperada
+...
+```
+
+---
+
+json[
+  {
+    "input": "caso de entrada 1",
+    "expected_output": "salida esperada 1",
+    "description": "caso normal"
+  },
+  {
+    "input": "caso de entrada 2",
+    "expected_output": "salida esperada 2",
+    "description": "caso borde"
+  }
+]
+json{
+  "criterios": [
+    {
+      "nombre": "Manejo de excepción X",
+      "descripcion": "El programa captura correctamente la excepción X",
+      "peso": 25
+    },
+    {
+      "nombre": "Lógica principal",
+      "descripcion": "La función principal resuelve el problema correctamente",
+      "peso": 50
+    },
+    {
+      "nombre": "Casos borde",
+      "descripcion": "El programa maneja correctamente los casos borde",
+      "peso": 25
+    }
+  ]
+}
+json{
+  "sintacticos": [
+    "try/except",
+    "raise",
+    "Exception"
+  ],
+  "conceptuales": [
+    "Jerarquía de excepciones en Python",
+    "Propagación de errores",
+    "Manejo defensivo vs ofensivo"
+  ]
+}
+json{
+  "prohibido_dar_solucion": true,
+  "estilo": "socrático",
+  "max_pistas_por_error": 2,
+  "preguntar_antes_de_explicar": true,
+  "reglas_adicionales": [
+    "Siempre preguntar qué intentó el estudiante primero",
+    "Guiar hacia el concepto, no hacia la línea de código"
+  ]
+}
+json{
+  "n1": [
+    "¿Qué hace la sentencia try/except?",
+    "¿Para qué sirve el manejo de excepciones?"
+  ],
+  "n2": [
+    "¿Qué tipo de excepción esperás que lance este bloque?",
+    "¿Cuándo usarías ValueError vs TypeError?"
+  ],
+  "n3": [
+    "¿Qué ventaja tiene usar excepciones específicas sobre Exception genérica?",
+    "¿Qué información útil tiene el objeto de excepción?"
+  ],
+  "n4": [
+    "¿Cuándo es mejor propagar la excepción vs manejarla localmente?",
+    "¿Cómo diseñarías una jerarquía de excepciones custom para este dominio?"
+  ]
+}
+json[
+  {
+    "descripcion": "Capturar Exception genérica en lugar de la específica",
+    "probabilidad_estimada": 0.7,
+    "pregunta_diagnostica": "¿Por qué elegiste capturar Exception y no ValueError?"
+  },
+  {
+    "descripcion": "Silenciar la excepción sin mensaje de error",
+    "probabilidad_estimada": 0.5,
+    "pregunta_diagnostica": "¿Qué pasa si la excepción ocurre y el usuario no se entera?"
+  }
+]
+json[
+  {
+    "nivel": 1,
+    "pista": "¿Qué pasa cuando intentás [operación específica] con un valor inválido?"
+  },
+  {
+    "nivel": 2,
+    "pista": "Python lanza una excepción específica para ese caso. ¿Cuál creés que es?"
+  },
+  {
+    "nivel": 3,
+    "pista": "Usá try/except [ExceptionType] para capturar ese error específico."
+  }
+]
+json{
+  "tests_min_pasados": 3,
+  "heuristica": "El estudiante demuestra entender la diferencia entre tipos de excepciones y puede justificar por qué usó cada una."
+}
+json[
+  {
+    "patron": "except Exception as e: pass",
+    "descripcion": "Silenciar todas las excepciones sin hacer nada",
+    "mensaje_orientacion": "¿Qué información perdés al silenciar la excepción? ¿Cómo sabría el usuario qué salió mal?"
+  },
+  {
+    "patron": "try: ... except: ...",
+    "descripcion": "Usar bare except sin tipo de excepción",
+    "mensaje_orientacion": "¿Qué excepciones exactamente querés capturar? ¿Es seguro capturar SystemExit y KeyboardInterrupt?"
+  }
+]
